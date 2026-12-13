@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Як планета розриває супутник</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Як планета розриває супутник</h1>
+  <p class="keys mouse">Колесо миші - масштаб, подвійний клік - автомасштаб.
+    Пробіл - старт/пауза, R - заново, T - таблиця.</p>
+  <p class="keys touch">Два пальці - масштаб, подвійний дотик - автомасштаб.</p>
+</header>
+
+<main>
+  <div class="stage">
+    <canvas id="space"></canvas>
+    <div class="hud">
+      <div><span>Оберти</span><b id="orbits"></b></div>
+      <div><span>Найбільший уламок</span><b id="share"></b></div>
+      <div><span>Його відстань</span><b id="fragDistance"></b></div>
+      <div><span>Впало на планету</span><b id="fallen"></b></div>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="notice" id="notice" hidden></div>
+  </div>
+
+  <div class="side">
+    <div class="viz">
+      <canvas id="close"></canvas>
+      <canvas id="chart"></canvas>
+    </div>
+
+    <div class="controls">
+      <label>Що моделюємо
+        <select id="mode">
+          <option value="satellite">Супутник на коловій орбіті</option>
+          <option value="ring">Кільце уламків</option>
+          <option value="flyby">Проліт комети</option>
+        </select>
+      </label>
+      <label><span id="distanceLabel">Відстань орбіти</span> <b id="dValue"></b>
+        <input id="distance" type="range" min="1.2" max="5" step="0.05" value="1.7">
+      </label>
+      <label>ρ планети / ρ супутника <b id="rhoValue"></b>
+        <input id="density" type="range" min="0.5" max="6" step="0.1" value="2">
+      </label>
+      <label>Тертя μ <b id="muValue"></b>
+        <input id="friction" type="range" min="0" max="1" step="0.05" value="0.6">
+      </label>
+      <label>Коеф. відновлення e <b id="restitutionValue"></b>
+        <input id="restitution" type="range" min="0.05" max="0.95" step="0.05" value="0.3">
+      </label>
+      <label>Радіус супутника <b id="sizeValue"></b>
+        <input id="size" type="range" min="0.05" max="0.25" step="0.01" value="0.12">
+      </label>
+      <label>Камінців <b id="countValue"></b>
+        <input id="count" type="range" min="200" max="1500" step="50" value="959">
+      </label>
+      <label data-mode="flyby">Швидкість у перицентрі, частка v₂ <b id="launchValue"></b>
+        <input id="launch" type="range" min="0.71" max="1.4" step="0.01" value="0.85">
+      </label>
+      <label data-mode="ring">Ширина кільця <b id="ringWidthValue"></b>
+        <input id="ringWidth" type="range" min="0.1" max="1" step="0.05" value="0.3">
+      </label>
+      <label>Швидкість показу <b id="speedValue"></b>
+        <input id="speed" type="range" min="0" max="100" step="1" value="50">
+      </label>
+
+      <div class="checks wide">
+        <label data-mode="satellite"><input id="spin" type="checkbox" checked> Обертається синхронно, як Місяць</label>
+        <label data-mode="satellite flyby"><input id="turned" type="checkbox"> Повернута решітка</label>
+        <label><input id="tilt" type="checkbox"> Нахил камери</label>
+      </div>
+      <div class="checks wide">
+        <span>Межі:</span>
+        <label class="two"><input id="lineTwo" type="checkbox"> без обертання</label>
+        <label class="three"><input id="lineThree" type="checkbox"> з обертанням</label>
+        <label class="fluid"><input id="lineFluid" type="checkbox"> рідке тіло</label>
+      </div>
+      <div class="buttons wide">
+        <button id="run">Старт</button>
+        <button id="reset" class="secondary">Заново</button>
+        <button id="table" class="secondary">Таблиця</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<aside id="tableDrawer" hidden>
+  <table>
+    <thead>
+      <tr><th>Режим</th><th>d, R</th><th>ρпл/ρсп</th><th>μ</th><th>Відновлення</th><th>Радіус, R</th>
+        <th>Камінців</th><th>Оберти</th><th>Найбільший уламок</th><th>Його відстань, R</th><th>Результат</th></tr>
+    </thead>
+    <tbody id="measurements"></tbody>
+  </table>
+</aside>
+
+<script src="sim.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
